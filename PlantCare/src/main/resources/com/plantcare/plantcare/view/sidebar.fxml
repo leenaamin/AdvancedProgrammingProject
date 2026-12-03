@@ -26,4 +26,16 @@
             style="-fx-text-fill: white; -fx-font-size: 14px; -fx-background-color: #56775b; -fx-padding: 10px;" />
     <Button text="💧  Watering" onAction="#showWatering" maxWidth="Infinity" alignment="CENTER_LEFT"
             style="-fx-text-fill: white; -fx-font-size: 14px; -fx-background-color: #56775b; -fx-padding: 10px;" />
+
+<Button text="📝  Care History"
+        onAction="#showCareHistory"
+        maxWidth="Infinity"
+        alignment="CENTER_LEFT"
+        style="-fx-text-fill: white; -fx-font-size: 14px; -fx-background-color: #56775b; -fx-padding: 10px;" />
+
+<Button text="📊  Reports"
+        onAction="#showReports"
+        maxWidth="Infinity"
+        alignment="CENTER_LEFT"
+        style="-fx-text-fill: white; -fx-font-size: 14px; -fx-background-color: #56775b; -fx-padding: 10px;" />
 </VBox>

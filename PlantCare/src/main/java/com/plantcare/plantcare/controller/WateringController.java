@@ -1,8 +1,15 @@
 package com.plantcare.plantcare.controller;
 
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.plantcare.plantcare.model.CareHistory;
 import com.plantcare.plantcare.model.CarePlan;
 import com.plantcare.plantcare.model.WateringRecord;
 import com.plantcare.plantcare.service.DataStore;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -12,11 +19,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-
-import java.time.LocalDate;
-import java.util.Comparator;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /** Controller for the Watering Schedule window: next watering date, status filter, sorting and Mark as Watered. */
 public class WateringController {
@@ -71,12 +73,43 @@ public class WateringController {
         refresh();
     }
 
-    /** The plant was watered today: the last watering date changes, so the next date is recalculated. */
-    @FXML
-    private void onMarkWatered() {
-        table.getSelectionModel().getSelectedItem().setLastWatered(LocalDate.now());
-        refresh();
+   
+@FXML
+private void onMarkWatered() {
+
+    WateringRecord selected =
+        table.getSelectionModel().getSelectedItem();
+
+    if (selected == null) {
+        return;
     }
+
+    LocalDate today = LocalDate.now();
+
+    boolean alreadyRecorded = DataStore.careHistory.stream()
+        .anyMatch(record ->
+            record.getPlant() == selected.getCarePlan().getPlant()
+            && "Watering".equals(record.getCareType())
+            && today.equals(record.getDate())
+        );
+
+    if (alreadyRecorded) {
+        showError("Watering is already recorded for today.");
+        return;
+    }
+
+    selected.setLastWatered(today);
+
+    DataStore.careHistory.add(new CareHistory(
+        selected.getCarePlan().getPlant(),
+        "Watering",
+        today,
+        "Recorded from Watering Scheduler"
+    ));
+
+    refresh();
+}
+
 
     // ===== Filter and Sorting (Stream) =====
 

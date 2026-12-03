@@ -1,0 +1,157 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.plantcare.plantcare.controller.ReportsController"
+            stylesheets="@style.css"
+            styleClass="page">
+
+    <left>
+        <fx:include source="sidebar.fxml"/>
+    </left>
+
+    <center>
+
+        <VBox spacing="20.0">
+
+            <padding>
+                <Insets top="24.0" right="24.0"
+                        bottom="24.0" left="24.0"/>
+            </padding>
+
+            <Label text="Care Reports"
+                   style="-fx-font-size: 25px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #304b34;"/>
+
+            <Label text="Overview of your plants and care activities."
+                   style="-fx-text-fill: #687568;"/>
+
+            <!-- Statistics Cards -->
+
+            <HBox spacing="12.0">
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10px;
+                             -fx-padding: 18px;">
+
+                    <Label text="Total Plants"/>
+
+                    <Label fx:id="totalPlantsLabel"
+                           text="0"
+                           style="-fx-font-size: 28px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #527b4f;"/>
+
+                </VBox>
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10px;
+                             -fx-padding: 18px;">
+
+                    <Label text="Total Care Records"/>
+
+                    <Label fx:id="totalRecordsLabel"
+                           text="0"
+                           style="-fx-font-size: 28px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #527b4f;"/>
+
+                </VBox>
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10px;
+                             -fx-padding: 18px;">
+
+                    <Label text="Watering Activities"/>
+
+                    <Label fx:id="wateringLabel"
+                           text="0"
+                           style="-fx-font-size: 28px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #527b4f;"/>
+
+                </VBox>
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10px;
+                             -fx-padding: 18px;">
+
+                    <Label text="Fertilizing Activities"/>
+
+                    <Label fx:id="fertilizingLabel"
+                           text="0"
+                           style="-fx-font-size: 28px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #527b4f;"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- Most Cared-for Plant -->
+
+            <VBox spacing="8.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 10px;
+                         -fx-padding: 18px;">
+
+                <Label text="Most Cared-for Plant"
+                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;"/>
+
+                <Label fx:id="mostCaredPlantLabel"
+                       text="No records available"
+                       style="-fx-font-size: 22px;
+                              -fx-text-fill: #527b4f;"/>
+
+            </VBox>
+
+            <!-- Reports Charts -->
+
+            <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+
+                <PieChart fx:id="carePieChart"
+                          title="Care Activities"
+                          HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 10px;"/>
+
+                <BarChart fx:id="plantBarChart"
+                          title="Care Activities by Plant"
+                          HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 10px;">
+
+                    <xAxis>
+                        <CategoryAxis label="Plant"/>
+                    </xAxis>
+
+                    <yAxis>
+                        <NumberAxis label="Number of Activities"
+                                    forceZeroInRange="true"/>
+                    </yAxis>
+
+                </BarChart>
+
+            </HBox>
+
+            <Button text="Refresh Reports"
+                    onAction="#onRefresh"
+                    style="-fx-background-color: #527b4f;
+                           -fx-text-fill: white;
+                           -fx-padding: 10px 20px;"/>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

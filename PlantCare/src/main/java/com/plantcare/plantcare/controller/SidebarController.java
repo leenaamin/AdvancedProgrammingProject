@@ -1,9 +1,10 @@
 package com.plantcare.plantcare.controller;
 
-import com.plantcare.plantcare.App;
-import javafx.fxml.FXML;
-
 import java.io.IOException;
+
+import com.plantcare.plantcare.App;
+
+import javafx.fxml.FXML;
 
 /** Controller of the side menu (sidebar.fxml): opens the other windows. */
 public class SidebarController {
@@ -21,5 +22,15 @@ public class SidebarController {
     @FXML
     private void showWatering() throws IOException {
         App.setRoot("view/watering_schedule");
+    }
+
+        @FXML
+    private void showCareHistory() throws IOException {
+        App.setRoot("view/care_history");
+    }
+
+    @FXML
+    private void showReports() throws IOException {
+        App.setRoot("view/reports");
     }
 }

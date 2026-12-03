@@ -1,0 +1,145 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.plantcare.plantcare.controller.CareHistoryController"
+            stylesheets="@style.css"
+            styleClass="page">
+
+    <left>
+        <fx:include source="sidebar.fxml"/>
+    </left>
+
+    <center>
+        <HBox spacing="18.0">
+
+            <padding>
+                <Insets top="24.0" right="24.0"
+                        bottom="24.0" left="24.0"/>
+            </padding>
+
+            <!-- Care History Table -->
+            <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+
+                <Label text="Care History"
+                       style="-fx-font-size: 25px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #304b34;"/>
+
+                <Label text="Manage and track your plant care activities."
+                       style="-fx-text-fill: #687568;"/>
+
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+
+                    <Label text="Search:"/>
+
+                    <TextField fx:id="searchField"
+                               promptText="Search by plant name"
+                               HBox.hgrow="ALWAYS"/>
+
+                    <ComboBox fx:id="filterBox"
+                              promptText="All activities"
+                              prefWidth="140.0"/>
+
+                </HBox>
+
+                <TableView fx:id="historyTable"
+                           VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="plantCol"
+                                     text="Plant"
+                                     prefWidth="120.0"/>
+
+                        <TableColumn fx:id="typeCol"
+                                     text="Care Type"
+                                     prefWidth="120.0"/>
+
+                        <TableColumn fx:id="dateCol"
+                                     text="Date"
+                                     prefWidth="110.0"/>
+
+                        <TableColumn fx:id="notesCol"
+                                     text="Notes"
+                                     prefWidth="180.0"/>
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+            <!-- Care History Form -->
+            <VBox spacing="12.0" prefWidth="260.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 10px;">
+
+                <padding>
+                    <Insets top="18.0" right="16.0"
+                            bottom="18.0" left="16.0"/>
+                </padding>
+
+                <Label text="Care Record"
+                       style="-fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #304b34;"/>
+
+                <Label text="Plant"/>
+
+                <ComboBox fx:id="plantBox"
+                          promptText="Choose a plant"
+                          maxWidth="Infinity"/>
+
+                <Label text="Care Type"/>
+
+                <ComboBox fx:id="careTypeBox"
+                          promptText="Choose care type"
+                          maxWidth="Infinity"/>
+
+                <Label text="Date"/>
+
+                <DatePicker fx:id="datePicker"
+                            maxWidth="Infinity"/>
+
+                <Label text="Notes"/>
+
+                <TextArea fx:id="notesArea"
+                          promptText="Enter plant condition or notes"
+                          prefRowCount="4"
+                          wrapText="true"/>
+
+                <Button text="Add Record"
+                        onAction="#onAdd"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #527b4f;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Update Record"
+                        onAction="#onUpdate"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #527b4f;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Delete Record"
+                        onAction="#onDelete"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #b95353;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Clear"
+                        onAction="#onClear"
+                        maxWidth="Infinity"/>
+
+                <Label fx:id="messageLabel"
+                       wrapText="true"/>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

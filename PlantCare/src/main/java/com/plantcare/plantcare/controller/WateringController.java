@@ -137,6 +137,9 @@ private void onMarkWatered() {
             return "This plant is already in the schedule.";
         }
         LocalDate last = lastWateredPicker.getValue();
+        if (last == null) {
+    return "Please select the last watering date.";
+}
        
         if (last.isAfter(LocalDate.now())) {
             return "The last watering date cannot be in the future.";

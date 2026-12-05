@@ -2,14 +2,16 @@ package com.plantcare.plantcare.controller;
 
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.plantcare.plantcare.model.Plant;
+import com.plantcare.plantcare.service.DataStore;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import com.plantcare.plantcare.model.Plant;
-import com.plantcare.plantcare.service.DataStore;
 
 public class PlantController {
 
@@ -72,6 +74,16 @@ public class PlantController {
             alert.showAndWait();
             return;
         }
+        boolean duplicate = plants.stream().anyMatch(p ->
+        p.getName().equalsIgnoreCase(name) &&
+        p.getType().equalsIgnoreCase(type) &&
+        p.getLocation().equalsIgnoreCase(location));
+        if (duplicate) {
+    Alert alert = new Alert(Alert.AlertType.WARNING);
+    alert.setContentText("This plant already exists.");
+    alert.showAndWait();
+    return;
+}
 
         Plant plant = new Plant(name, type, location);
         plants.add(plant);
@@ -105,6 +117,18 @@ public class PlantController {
             alert.showAndWait();
             return;
         }
+        boolean duplicate = plants.stream().anyMatch(p ->
+        p != selectedPlant &&
+        p.getName().equalsIgnoreCase(name) &&
+        p.getType().equalsIgnoreCase(type) &&
+        p.getLocation().equalsIgnoreCase(location));
+
+if (duplicate) {
+    Alert alert = new Alert(Alert.AlertType.WARNING);
+    alert.setContentText("This plant already exists.");
+    alert.showAndWait();
+    return;
+}
 
         selectedPlant.setName(name);
         selectedPlant.setType(type);

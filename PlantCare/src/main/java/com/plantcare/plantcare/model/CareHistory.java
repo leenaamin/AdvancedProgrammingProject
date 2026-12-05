@@ -3,6 +3,7 @@ package com.plantcare.plantcare.model;
 
 import java.time.LocalDate;
 
+
 public class CareHistory {
 
     private Plant plant;
